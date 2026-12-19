@@ -66,7 +66,7 @@ function browserBody(config:ApiConfig,body:Record<string,unknown>){
 const proxyTransport = (proxy:string):CompletionTransport => (url,config,body,signal) => {
   const stream=config.format==='gemini'?config.stream??true:Boolean(body.stream)
   const headers={'Content-Type':'application/json',Authorization:`Bearer ${config.apiKey}`,Accept:stream?'text/event-stream':'application/json'}
-  return fetch(proxy,{method:'POST',headers,body:JSON.stringify({url,format:config.format,body:browserBody(config,body)}),signal,redirect:'error',credentials:'omit',cache:'no-store'})
+  return fetch(proxy,{method:'POST',headers,body:JSON.stringify({url,format:config.format,body:browserBody(config,body)}),signal,redirect:'error',credentials:'same-origin',cache:'no-store'})
 }
 /**
  * Calls the endpoint from the browser. A network-level failure here may be a wrong address or network, or an API that
