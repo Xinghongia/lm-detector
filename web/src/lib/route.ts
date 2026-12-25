@@ -82,7 +82,7 @@ export type ProxyHealth = 'ok' | 'forbidden' | 'invalid' | 'unreachable'
  * both apart from an unreachable host.
  */
 export async function checkProxy(endpoint: string): Promise<ProxyHealth> {
-  const init: RequestInit = { method: 'GET', credentials: 'omit', cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(CHECK_TIMEOUT_MS) }
+  const init: RequestInit = { method: 'GET', credentials: 'same-origin', cache: 'no-store', redirect: 'error', signal: AbortSignal.timeout(CHECK_TIMEOUT_MS) }
   let response: Response
   try { response = await fetch(endpoint, init) } catch {
     try {

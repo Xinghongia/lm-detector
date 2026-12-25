@@ -62,7 +62,7 @@ function proxyModelsTransport(endpoint: string): ModelsTransport {
       }),
       signal,
       redirect: 'error',
-      credentials: 'omit',
+      credentials: 'same-origin',
       cache: 'no-store',
     })
   }
